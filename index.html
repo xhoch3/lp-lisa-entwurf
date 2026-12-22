@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Lisa Schlütter · Finanzen für Frauen · Entwurf v1.3</title>
+<title>Lisa Schlütter · Finanzen für Frauen · Entwurf v1.4</title>
 <meta name="description" content="Entwurf einer Landingpage. Finanzen für Frauen, klar und auf Augenhöhe. Erstes Thema: Was passiert mit meinem Einkommen, wenn ich nicht mehr arbeiten kann?">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#4A1D3A">
@@ -35,7 +35,7 @@
   --r:6px; --btn-r:999px;
 }
 /* ==========================================================
-   Basis aller Marken-Landingpages · Entwurf v1.3/v1.4 · 20.12.2026
+   Basis aller Marken-Landingpages · Entwurf Lisa v1.4 und vorsorge³ v1.5 · 22.12.2026 · 20.12.2026
    Farben und Schriften kommen nur aus den Tokens in :root.
    Wer eine Marke tauscht, ändert nur den Token-Block.
    ========================================================== */
@@ -159,7 +159,43 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 @media (min-width:861px){.mob-cta{display:none}}
 @media (max-width:860px){:root{--mob-cta:76px}}
 
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Bewegung und Übergänge (ab Lisa v1.4, vorsorge³ v1.5) ---------- */
+html{scroll-behavior:smooth}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero-in > *{animation:heroIn 1s cubic-bezier(.2,.7,.2,1) both}
+.js .hero-in > *:nth-child(2){animation-delay:.08s}.js .hero-in > *:nth-child(3){animation-delay:.16s}.js .hero-in > *:nth-child(4){animation-delay:.24s}.js .hero-in > *:nth-child(5){animation-delay:.32s}.js .hero-in > *:nth-child(6){animation-delay:.4s}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* Weiche Übergänge: helle Abschnittsflächen laufen aus, dunkle Abschnitte mit runden Ecken */
+.surface{background:linear-gradient(to bottom,var(--c-bg) 0,var(--c-surface) clamp(60px,8vw,120px),var(--c-surface) calc(100% - clamp(60px,8vw,120px)),var(--c-bg) 100%)}
+.dark.round{border-radius:clamp(20px,3vw,40px);margin-inline:clamp(8px,1.4vw,20px)}
+/* Fotos: Hotlink, wärmer getönt, ruhige Farbfläche als Ersatz, falls ein Bild nicht lädt */
+.photo{position:relative;overflow:hidden;border-radius:var(--r);background:var(--photo-bg,var(--c-surface))}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.16) saturate(1.08) brightness(1.03);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .6s ease}
+.photo::after{content:"";position:absolute;inset:0;background:var(--photo-tint,transparent);mix-blend-mode:soft-light;pointer-events:none}
+.photo:hover img{transform:scale(1.035)}
+.photo .fail{display:none;position:absolute;inset:0;align-items:flex-start;padding:16px;font-size:13px;color:var(--c-ink-soft)}
+.photo.img-fail img{display:none}.photo.img-fail .fail{display:flex}
+/* Handlungsaufforderung zwischen den Abschnitten */
+.cta-band{padding:clamp(28px,4vw,48px) 0}
+.cta-band .inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding:clamp(22px,3vw,34px) clamp(22px,3.4vw,44px);border-radius:calc(var(--r) * 3);background:var(--c-surface);border:1px solid var(--c-line)}
+.cta-band p{margin:0;font:var(--w-head) clamp(24px,2.4vw,34px)/1.15 var(--f-head);letter-spacing:var(--ls-head);max-width:26ch}
+.cta-band p small{display:block;font:500 15px/1.4 var(--f-body);letter-spacing:0;color:var(--c-ink-soft);margin-top:6px}
+.cta-band .who{display:flex;align-items:center;gap:16px}
+.cta-band .ava{flex:none;width:58px;height:58px;border-radius:50%;--r:50%}
+@media (max-width:640px){.cta-band .btn{width:100%}}
+.btn.glow{box-shadow:0 0 0 0 color-mix(in srgb,var(--c-btn) 45%,transparent);animation:glow 3.2s ease-in-out 1.2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c-btn) 0%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--c-btn) 14%,transparent)}}
+.btn{transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0 0 18px}
+.chips legend{font-weight:600;font-size:15px;margin-bottom:10px;padding:0}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--c-field-line,currentColor);font-weight:600;font-size:16px;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.chips input:checked + span{background:var(--c-ink);color:var(--c-field,#fff);border-color:var(--c-ink)}
+.chips input:focus-visible + span{outline:3px solid var(--c-focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media print{.draftbar,.mob-cta,.site-head{display:none}}
 
 /* Mobil: Tabellen als Karten, Kopf kompakt */
@@ -188,15 +224,32 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .hero{padding:clamp(40px,7vw,96px) 0 clamp(64px,8vw,112px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
 @media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-.hero h1{font-size:clamp(54px,7.6vw,120px);line-height:.96;margin-bottom:28px}
+.hero h1{font-size:clamp(56px,8vw,128px);line-height:1;letter-spacing:-.025em;margin-bottom:28px}
+.hero h1 .l2{display:block;padding-left:clamp(0px,4vw,72px)}
+.hero h1 .l2 em{display:inline-block;margin-right:.18em}
 .hero h1 em{font-style:italic;position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:4%;right:2%;bottom:.06em;height:.07em;background:var(--c-accent);transform:skewX(-28deg)}
+.hero h1 em::after{content:"";position:absolute;left:4%;right:2%;bottom:.06em;height:.07em;background:var(--c-accent);transform:skewX(-28deg) scaleX(0);transform-origin:left;animation:stroke .9s cubic-bezier(.6,.1,.2,1) .7s forwards}
+@keyframes stroke{to{transform:skewX(-28deg) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.hero h1 em::after{transform:skewX(-28deg)}}
+/* Überschriften lebendiger: Logo-Schrift bleibt, Akzent über kursive Schlüsselwörter und Mohn-Strich */
+h2{letter-spacing:-.015em}
+h2 em{font-style:italic;position:relative;white-space:nowrap}
+h2 em::after{content:"";position:absolute;left:2%;right:0;bottom:.02em;height:.09em;background:var(--c-accent);opacity:.9;transform:skewX(-28deg) scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,.1,.2,1) .35s}
+.in h2 em::after,h2.in em::after,.rv.in em::after{transform:skewX(-28deg) scaleX(1)}
+html:not(.js) h2 em::after{transform:skewX(-28deg)}
+.sec-head h2{font-size:clamp(40px,5vw,76px);line-height:1}
 .hero .lead{margin-bottom:36px}
 .cta-row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 .trust-mini{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:40px;padding-top:22px;border-top:1px solid var(--c-line);font-size:15px;color:var(--c-ink-soft)}
 .trust-mini span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--c-accent);margin-right:10px;transform:skewX(-24deg) translateY(-2px)}
 .portrait{position:relative}
 .portrait .ph-box{aspect-ratio:4/5;border-radius:var(--r);background-color:var(--c-surface)}
+.portrait .photo{aspect-ratio:4/5;border-radius:calc(var(--r) * 4) calc(var(--r) * 4) var(--r) calc(var(--r) * 4);--photo-tint:rgba(228,87,46,.18);box-shadow:0 40px 80px -40px rgba(74,29,58,.55)}
+.portrait .photo img{object-position:50% 18%}
+.portrait .note{position:absolute;left:-26px;top:22%;background:#FFFDF9;color:var(--c-ink);padding:14px 18px;border-radius:18px 18px 18px 4px;max-width:230px;font:italic 400 22px/1.15 var(--f-head);box-shadow:0 18px 40px -20px rgba(74,29,58,.45);transform:rotate(-3deg);animation:float 6s ease-in-out 1.4s infinite}
+.portrait .note .ph{font:500 13px/1.35 var(--f-body);font-style:normal;display:block;margin-top:6px}
+@keyframes float{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-6px)}}
+@media (max-width:860px){.portrait .note{left:12px;top:auto;bottom:90px}}
 .portrait .stroke{position:absolute;left:-18px;bottom:64px;width:96px;height:10px;background:var(--c-accent);transform:skewX(-28deg)}
 .portrait .tag{position:absolute;right:-12px;bottom:-22px;background:var(--c-primary);color:var(--c-on-primary);padding:16px 20px;border-radius:var(--r);font-size:15px;line-height:1.35;max-width:240px}
 .portrait .tag strong{display:block;font-family:var(--f-head);font-weight:var(--w-head);font-size:24px;line-height:1.1;margin-bottom:2px}
@@ -229,6 +282,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center}
 @media (max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 .about .ph-box{aspect-ratio:1/1;color:var(--c-on-primary-soft);border-color:var(--c-on-primary-soft)}
+.about .photo{aspect-ratio:5/4;border-radius:calc(var(--r) * 4);--photo-bg:color-mix(in srgb,#4A1D3A 82%,#F1E6D6);--photo-tint:rgba(228,87,46,.16)}
+.about .photo img{object-position:62% 40%}
+.about .photo .fail{color:var(--c-on-primary-soft)}
 .about blockquote{margin:28px 0 0;padding:0;font:400 clamp(26px,2.4vw,36px)/1.2 var(--f-head)}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:s}
@@ -253,7 +309,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 
 <div class="draftbar" role="region" aria-label="Hinweis Entwurf">
   <div class="wrap">
-    <div><b>Entwurf</b>Landingpage Lisa v1.3 · 20.12.2026 · nicht veröffentlicht, Inhalte zur Prüfung, Formular sendet nichts</div>
+    <div><b>Entwurf</b>Landingpage Lisa v1.4 · 22.12.2026 · Fotos pro forma von xhoch3.de · nicht veröffentlicht, Inhalte zur Prüfung, Formular sendet nichts</div>
     <div class="tools">
       <button type="button" id="phToggle" aria-pressed="true">Platzhalter markiert</button>
     </div>
@@ -277,12 +333,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <!-- BAUSTEIN Hero -->
 <section class="hero" aria-labelledby="h-hero">
   <div class="wrap">
-    <div>
+    <div class="hero-in">
       <p class="eyebrow">Finanzen für Frauen</p>
-      <h1 id="h-hero">Eigenes Geld. <em>Eigene</em> Entscheidungen.</h1>
+      <h1 id="h-hero">Eigenes Geld. <span class="l2"><em>Eigene</em> Entscheidungen.</span></h1>
       <p class="lead">Klar, ehrlich und ohne Fachkürzel. Wir beginnen mit einer Frage, die sich jede stellen kann: Was passiert mit meinem Einkommen, wenn ich nicht mehr arbeiten kann?</p>
       <div class="cta-row">
-        <a class="btn" href="#erstgespraech">Kostenloses Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn glow" href="#erstgespraech">Kostenloses Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></a>
         <a class="textlink" href="#thema">Erst einmal in Ruhe lesen</a>
       </div>
       <div class="trust-mini" aria-label="Was du erwarten kannst">
@@ -292,7 +348,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
       </div>
     </div>
     <div class="portrait">
-      <div class="ph-box" role="img" aria-label="Platzhalter für ein Porträt von Lisa Schlütter"><span>Platzhalter Foto: Porträt Lisa, natürliches Licht, ruhiger Hintergrund in Hafer, Blick in die Kamera (Fotoshooting folgt, kein KI-Bild)</span></div>
+      <!-- Foto pro forma als Hotlink von xhoch3.de, ohne Kopie. Fällt das Bild aus, bleibt eine ruhige Farbfläche. -->
+      <div class="photo"><img src="img/lisa-schluetter-geschaeftsfuehrerin-xhoch3-betriebliche-vorsorge.webp" alt="Lisa Schlütter" width="1067" height="1600" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"><span class="fail">Foto Lisa Schlütter (lädt gerade nicht)</span></div>
+      <p class="note" aria-label="Persönlicher Satz">„Hallo, ich bin Lisa.“<span class="ph">[Persönlicher Satz von Lisa, Platzhalter, von ihr zu formulieren]</span></p>
       <div class="mono" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-72.67 -388.80 417.60 417.60"><path style="fill:var(--logo-ink)" fill-rule="nonzero" d="M17 0Q9.5 0 9.5 -5.5Q9.5 -10 16 -11.5L27.5 -13.5Q38 -15.5 41.25 -19Q44.5 -22.5 44.5 -33V-327Q44.5 -337.5 41.25 -341Q38 -344.5 27.5 -346.5L16 -348.5Q9.5 -350 9.5 -354.5Q9.5 -360 17 -360H95V-346.18Q86.18 -344.61 83.25 -341Q80 -337 80 -326.5V-46.5Q80 -28.5 90.25 -20.5Q92.5 -18.74 95 -17.37V-16.32H248.07L262.76 -42.44V0Z"/><path style="fill:var(--logo-accent)" fill-rule="nonzero" d="M173.63 -46.32Q165.43 -46.32 155.38 -47.96Q145.34 -49.6 136.52 -52.06Q127.71 -54.52 122.79 -57.39Q119.92 -59.03 118.49 -60.88Q117.05 -62.72 117.05 -67.23L115 -131.6Q115 -139.8 120.33 -139.8Q124.84 -139.8 126.48 -132.42L130.17 -116.84Q144.11 -58.21 182.24 -58.21Q202.74 -58.21 214.84 -71.95Q226.93 -85.68 226.93 -110.69Q226.93 -134.88 214.43 -155.79Q201.92 -176.7 174.45 -197.2Q144.11 -218.93 130.17 -239.23Q116.23 -259.52 116.23 -282.48Q116.23 -312.82 137.35 -331.07Q158.46 -349.31 191.26 -349.31Q203.56 -349.31 215.04 -346.44Q226.52 -343.57 233.9 -338.24Q236.36 -336.6 237.79 -334.55Q239.23 -332.5 239.23 -329.22L240.46 -267.31Q240.46 -260.34 235.13 -260.34Q231.44 -260.34 229.8 -266.08L226.93 -276.33Q217.91 -307.9 208.28 -322.46Q198.64 -337.01 180.6 -337.01Q162.97 -337.01 152.51 -325.53Q142.06 -314.05 142.06 -293.14Q142.06 -275.51 153.54 -259.52Q165.02 -243.53 193.72 -220.57Q224.47 -195.56 238.62 -172.4Q252.76 -149.23 252.76 -122.99Q252.76 -100.03 242.51 -82.81Q232.26 -65.59 214.43 -55.96Q196.59 -46.32 173.63 -46.32Z"/></svg></div>
       <div class="stroke" aria-hidden="true"></div>
       <div class="tag"><strong>Lisa Schlütter</strong>Finanzen für Frauen, klar und auf Augenhöhe</div>
@@ -315,7 +373,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <section class="surface" aria-labelledby="h-nutzen">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="h-nutzen">Über Geld spricht man nicht? Doch. Hier.</h2>
+      <h2 id="h-nutzen">Über Geld spricht man nicht? <em>Doch.</em> Hier.</h2>
       <p class="lead">Eigenes Einkommen, eigene Absicherung, eigene Entscheidungen. Finanzielle Eigenständigkeit ist selbstverständlich und keine Mutprobe.</p>
     </div>
     <div class="benefits">
@@ -338,13 +396,19 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
 </section>
 
+<!-- BAUSTEIN Handlungsaufforderung (zwischen Abschnitten, beliebig oft einsetzbar) -->
+<div class="cta-band"><div class="wrap"><div class="inner">
+  <p>Du möchtest wissen, wo du stehst?<small>Kostenlos, am Telefon oder im Videocall. Name und E-Mail genügen.</small></p>
+  <a class="btn" href="#erstgespraech">Kostenloses Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></a>
+</div></div></div>
+
 <!-- BAUSTEIN Thema mit Tabelle -->
 <section id="thema" aria-labelledby="h-thema">
   <div class="wrap stack">
     <div class="split">
       <div>
         <p class="eyebrow">Das erste Thema</p>
-        <h2 id="h-thema">Was, wenn ich nicht mehr arbeiten kann?</h2>
+        <h2 id="h-thema">Was, wenn ich nicht mehr <em>arbeiten</em> kann?</h2>
       </div>
       <div>
         <p class="lead">Dein Einkommen trägt Miete, Alltag und Pläne. Fällt es wegen Krankheit länger aus, stellt sich schnell die Frage, was dann von der gesetzlichen Seite kommt. Die Deutsche Rentenversicherung unterscheidet dabei nach der Zahl der Stunden, die du täglich noch arbeiten kannst.</p>
@@ -382,6 +446,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
 </section>
 
+<!-- BAUSTEIN Handlungsaufforderung -->
+<div class="cta-band"><div class="wrap"><div class="inner">
+  <p>Diese Fragen musst du nicht allein sortieren.<small>Im kostenlosen Erstgespräch gehst du sie in Ruhe durch.</small></p>
+  <a class="btn" href="#erstgespraech">Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></a>
+</div></div></div>
+
 <!-- BAUSTEIN Leadmagnet -->
 <section class="surface" aria-labelledby="h-lead" style="background:var(--c-bg);padding-top:0">
   <div class="wrap">
@@ -398,14 +468,15 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 
 <!-- BAUSTEIN Über Lisa -->
-<section id="ueber" class="dark" aria-labelledby="h-ueber">
+<section id="ueber" class="dark round" aria-labelledby="h-ueber">
   <div class="wrap about">
-    <div class="ph-box" role="img" aria-label="Platzhalter für ein zweites Foto von Lisa Schlütter"><span>Platzhalter Foto: Lisa im Gespräch oder am Arbeitsplatz (Fotoshooting folgt)</span></div>
+    <div class="photo"><img src="img/lisa-schluetter-erklaert-ansparphase-am-whiteboard-xhoch3.webp" alt="Lisa Schlütter erklärt etwas am Whiteboard" width="1920" height="1280" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="fail">Foto Lisa am Whiteboard (lädt gerade nicht)</span></div>
     <div>
       <p class="eyebrow" style="color:var(--c-on-primary-soft)">Über Lisa</p>
-      <h2 id="h-ueber">Lisa Schlütter</h2>
+      <h2 id="h-ueber">Hinter der Seite: <em>Lisa</em></h2>
       <p class="lead" style="margin-top:22px">Lisa verfügt über langjährige Erfahrung in der betrieblichen Altersversorgung und in der Beratung von Unternehmen. <span class="ph">[Zwei, drei Sätze in Lisas eigenen Worten: warum Finanzen für Frauen, was sie antreibt. Von Lisa zu formulieren und freizugeben]</span></p>
       <blockquote><span class="ph">[Zitat von Lisa, ein Satz, von ihr freigegeben]</span></blockquote>
+      <a class="btn" href="#erstgespraech" style="margin-top:32px">Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></a>
       <p class="small" style="margin-top:28px;color:var(--c-on-primary-soft)"><span class="ph">[Erlaubnis und Registrierung nach Gewerbeordnung, Angaben folgen nach Prüfung]</span></p>
     </div>
   </div>
@@ -415,7 +486,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 <section aria-labelledby="h-ablauf">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="h-ablauf">So läuft ein Erstgespräch ab</h2>
+      <h2 id="h-ablauf">So läuft ein Erstgespräch <em>ab</em></h2>
       <p class="lead">Drei Schritte zu deinem kostenlosen Erstgespräch. <span class="ph">[Dauer und Unverbindlichkeit bestätigen]</span></p>
     </div>
     <div class="steps">
@@ -431,12 +502,18 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
 </section>
 
+<!-- BAUSTEIN Handlungsaufforderung -->
+<div class="cta-band"><div class="wrap"><div class="inner">
+  <p>Bereit für den ersten Schritt?<small>Kostenlos und in deinem Tempo.</small></p>
+  <a class="btn" href="#erstgespraech">Kostenloses Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></a>
+</div></div></div>
+
 <!-- BAUSTEIN FAQ -->
 <section id="fragen" class="surface" aria-labelledby="h-faq">
   <div class="wrap split">
     <div>
       <p class="eyebrow">Häufige Fragen</p>
-      <h2 id="h-faq">Kurz beantwortet.</h2>
+      <h2 id="h-faq"><em>Kurz</em> beantwortet.</h2>
       <p class="muted" style="margin-top:20px">Deine Frage ist nicht dabei? <a class="textlink" href="#erstgespraech">Stell sie im Erstgespräch</a>.</p>
     </div>
     <div class="faq">
@@ -465,32 +542,32 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 </section>
 
 <!-- BAUSTEIN Kontakt, das eine Ziel -->
-<section id="erstgespraech" class="dark" aria-labelledby="h-kontakt">
+<section id="erstgespraech" class="dark round" aria-labelledby="h-kontakt">
   <div class="wrap contact">
     <div>
       <p class="eyebrow" style="color:var(--c-on-primary-soft)">Erstgespräch</p>
-      <h2 id="h-kontakt">Ein kostenloses Gespräch, in deinem Tempo.</h2>
-      <p class="lead" style="margin-top:22px">Du möchtest deine Fragen einmal in Ruhe sortieren? Schreib uns über das Formular. Oder fordere zuerst die Seite zum Mitnehmen an.</p>
+      <h2 id="h-kontakt">Ein kostenloses Gespräch, in <em>deinem</em> Tempo.</h2>
+      <p class="lead" style="margin-top:22px">Du möchtest deine Fragen einmal in Ruhe sortieren? Zwei Angaben genügen, dann bekommst du einen Terminvorschlag.</p>
       <ul class="check" style="margin-top:32px">
         <li><span>Keine Produktnamen, keine Tarifvergleiche <span class="ph">[bestätigen]</span></span></li>
-        <li><span>Name und E-Mail genügen</span></li>
+        <li><span>Vorname und E-Mail genügen</span></li>
         <li><span>Kostenlos, am Telefon oder im Videocall</span></li>
       </ul>
     </div>
+    <!-- Kurzes Formular, reine Attrappe: sendet nichts, speichert nichts, leert sich nach dem Absenden -->
     <form class="form" id="leadForm" novalidate>
-      <fieldset style="border:0;padding:0;margin:0" class="choice">
-        <legend class="legend" style="margin-bottom:10px">Was möchtest du?</legend>
-        <label><input type="radio" name="ziel" value="erstgespraech" checked> Kostenloses Erstgespräch anfragen</label>
-        <label><input type="radio" name="ziel" value="leadmagnet"> Seite zum Mitnehmen per E-Mail <span class="ph">[Leadmagnet]</span></label>
-      </fieldset>
       <div class="field"><label for="f-name">Vorname</label><input id="f-name" name="vorname" autocomplete="off" placeholder="Nur Testdaten, zum Beispiel Testname"></div>
       <div class="field"><label for="f-mail">E-Mail</label><input id="f-mail" name="email" type="email" autocomplete="off" placeholder="test@example.com"></div>
-      <div class="field"><label for="f-msg">Dein Anliegen in einem Satz (freiwillig)</label><textarea id="f-msg" name="anliegen" rows="3" placeholder="Bitte keine Gesundheitsangaben eintragen"></textarea></div>
+      <fieldset class="chips"><legend>Wie möchtest du sprechen?</legend>
+        <label><input type="radio" name="weg" value="telefon" checked><span>Telefon</span></label>
+        <label><input type="radio" name="weg" value="video"><span>Videocall</span></label>
+      </fieldset>
+      <label class="consent"><input type="checkbox" name="extra" data-pick-target="leadmagnet"> <span>Schick mir zusätzlich die Seite zum Mitnehmen. <span class="ph">[Leadmagnet]</span></span></label>
       <label class="consent"><input type="checkbox" name="einwilligung"> <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage genutzt werden. <span class="ph">[Link Datenschutz]</span></span></label>
-      <button class="btn" type="submit">Anfrage senden <span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn" type="submit">Kostenloses Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></button>
       <button class="testfill" type="button" id="testFill">Testdaten einfügen</button>
       <p class="form-ok" role="status">Entwurf: Es wurden keine Daten gesendet oder gespeichert. Im Livebetrieb steht hier die Bestätigung.</p>
-      <p class="form-note">Bitte nur Testdaten eingeben. Dieses Formular ist nicht angebunden.</p>
+      <p class="form-note">Attrappe: Dieses Formular sendet und speichert nichts. Bitte nur Testdaten eingeben.</p>
     </form>
   </div>
 </section>
@@ -526,11 +603,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   </div>
 </footer>
 
-<div class="mob-cta" id="mobCta"><a class="btn" href="#erstgespraech">Kostenloses Erstgespräch anfragen <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="mob-cta" id="mobCta"><a class="btn" href="#erstgespraech">Kostenloses Erstgespräch <span class="arr" aria-hidden="true">→</span></a></div>
 
 <script>
 (function(){
   var root=document.documentElement;
+  root.classList.add('js');
   var bar=document.querySelector('.draftbar');
   function setH(){root.style.setProperty('--draft-h',(bar?bar.offsetHeight:0)+'px')}
   setH(); window.addEventListener('resize',setH);
@@ -545,7 +623,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
   if(ph){ph.addEventListener('click',function(){var off=root.classList.toggle('ph-off');ph.setAttribute('aria-pressed',off?'false':'true');ph.textContent=off?'Platzhalter unmarkiert':'Platzhalter markiert'})}
   var form=document.getElementById('leadForm');
   if(form){
-    form.addEventListener('submit',function(e){e.preventDefault();form.classList.add('sent');var ok=form.querySelector('.form-ok');if(ok){ok.setAttribute('tabindex','-1');ok.focus()}});
+    form.addEventListener('submit',function(e){e.preventDefault();form.reset();form.classList.add('sent');var ok=form.querySelector('.form-ok');if(ok){ok.setAttribute('tabindex','-1');ok.focus()}});
     var tf=document.getElementById('testFill');
     if(tf){tf.addEventListener('click',function(){
       var n=form.querySelector('[name=vorname]'),m=form.querySelector('[name=email]');
@@ -554,14 +632,32 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
     })}
   }
   document.querySelectorAll('[data-pick]').forEach(function(a){
-    a.addEventListener('click',function(){var r=document.querySelector('input[name=ziel][value="'+a.getAttribute('data-pick')+'"]');if(r)r.checked=true});
+    a.addEventListener('click',function(){var r=document.querySelector('[data-pick-target="'+a.getAttribute('data-pick')+'"]');if(r)r.checked=true});
   });
   var mob=document.getElementById('mobCta'),hero=document.querySelector('.hero'),target=document.querySelector(mob?mob.querySelector('a').getAttribute('href'):'#x');
   if(mob&&hero&&'IntersectionObserver' in window){
     var heroOut=false,targetIn=false;
-    function upd(){mob.classList.toggle('show',heroOut&&!targetIn)}
+    function upd(){mob.classList.toggle('show',!targetIn)}
     new IntersectionObserver(function(es){heroOut=!es[0].isIntersecting;upd()}).observe(hero);
     if(target)new IntersectionObserver(function(es){targetIn=es[0].isIntersecting;upd()},{threshold:.15}).observe(target);
+  }
+  /* Bilder: ruhige Farbfläche, falls ein Hotlink nicht lädt */
+  document.querySelectorAll('.photo img').forEach(function(img){
+    function fail(){img.parentNode.classList.add('img-fail')}
+    if(img.complete&&img.naturalWidth===0)fail();
+    img.addEventListener('error',fail);
+  });
+  /* Sanftes Einblenden beim Scrollen */
+  var sel='main .sec-head, main .benefit, main .step, main .crit, main .split > *, main .answer, main .lead-card, main .about > *, main .trust > *, main .faq details, main .contact > *, main .cta-band .inner, main .table-wrap, main .voices > *, main .facts > *, main .person, main .hook .q, main .stack > *';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    els.forEach(function(el){
+      if(el.closest('.rv'))return;
+      var sib=el.parentNode?[].indexOf.call(el.parentNode.children,el):0;
+      el.style.setProperty('--d',Math.min(sib,4)*0.09+'s');
+      el.classList.add('rv');io.observe(el);
+    });
   }
 })();
 
